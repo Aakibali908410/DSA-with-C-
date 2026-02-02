@@ -1,0 +1,27 @@
+#include<iostream>
+#include<stack>
+using namespace std;
+bool isBalanced(string s){
+    if (s.length()%2==1) return false;
+
+    stack<int> st;
+
+    for(int i=0; i<s.length(); i++){
+        if(s[i]=='('){
+            st.push(s[i]);
+        }
+        else{
+            if(st.size()==0) return false;
+            else{  //st.top()='('
+                st.pop();
+            }
+        }
+    }
+    if(st.size()==0) return true;
+    else return false;
+}
+int main(){
+    string s;
+    cin>>s;
+   cout<<isBalanced(s);
+}
